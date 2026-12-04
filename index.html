@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="theme-color" content="#05070d"/>
+<title>NEON STRIKE — 3D FPS</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div id="game"></div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="crosshair"></div>
+  <div id="scoreBox">SCORE <span id="score">0</span></div>
+  <div id="waveBox">WAVE <span id="wave">1</span></div>
+  <div id="killFeed"></div>
+  <div id="healthBar"><div id="healthFill"></div></div>
+  <div id="healthLabel">HEALTH</div>
+  <div id="ammoWrap">
+    <div id="ammo">30</div>
+    <div><span id="ammoMax"></span> <span id="weaponName">PLASMA RIFLE</span></div>
+  </div>
+</div>
+<div id="lowHealth"></div>
+<div id="damage"></div>
+<div id="hitmarker"></div>
+
+<!-- Touch controls -->
+<div id="touch">
+  <div class="joy" id="joyMove"><div class="joyKnob" id="knobMove"></div></div>
+  <div class="joy" id="joyAim"><div class="joyKnob" id="knobAim"></div></div>
+  <div class="btn" id="btnShoot">FIRE</div>
+  <div class="btn" id="btnReload">RELOAD</div>
+  <div class="btn" id="btnJump">JUMP</div>
+</div>
+<div class="btn" id="btnPause">II</div>
+
+<!-- Loading -->
+<div id="load"><div class="spinner"></div><div id="loadTxt">ЗАГРУЗКА…</div></div>
+
+<!-- Start menu -->
+<div class="overlay" id="start">
+  <div class="panel">
+    <h1 class="title">NEON STRIKE</h1>
+    <div class="subtitle">3D FPS • PROCEDURAL • WEBGL</div>
+    <button class="btn3d" id="playBtn">ИГРАТЬ</button>
+    <button class="btn3d ghost" id="howBtn">УПРАВЛЕНИЕ</button>
+    <div class="legend">Точка прицела • стреляйте по врагам • выживайте волна за волной</div>
+  </div>
+</div>
+
+<!-- How to play -->
+<div class="overlay hidden" id="how">
+  <div class="panel">
+    <h1 class="title" style="font-size:34px">УПРАВЛЕНИЕ</h1>
+    <div class="controls">
+      <div><b>Мышь / Жест</b> — обзор</div>
+      <div><b>W A S D</b> — движение</div>
+      <div><b>ЛКМ / FIRE</b> — стрелять</div>
+      <div><b>R / RELOAD</b> — перезарядка</div>
+      <div><b>Пробел / JUMP</b> — прыжок</div>
+      <div><b>ПКМ</b> — прицел</div>
+      <div><b>1 2 3</b> — смена оружия</div>
+      <div><b>ESC / II</b> — пауза</div>
+    </div>
+    <button class="btn3d" id="howBack">НАЗАД</button>
+  </div>
+</div>
+
+<!-- Wave banner -->
+<div class="wave-announce" id="waveAnnounce"></div>
+
+<!-- Game over -->
+<div class="overlay hidden" id="gameover">
+  <div class="panel">
+    <h1 class="title" style="font-size:46px">ИГРА ОКОНЧЕНА</h1>
+    <div class="stat">Волна: <span id="goWave">1</span></div>
+    <div class="stat">Врагов уничтожено: <span id="goKills">0</span></div>
+    <div class="stat">Счёт: <span id="goScore">0</span></div>
+    <button class="btn3d" id="restartBtn">ЗАНОВО</button>
+  </div>
+</div>
+
+<!-- Pause -->
+<div class="overlay hidden" id="pause">
+  <div class="panel">
+    <h1 class="title" style="font-size:46px">ПАУЗА</h1>
+    <button class="btn3d" id="resumeBtn">ПРОДОЛЖИТЬ</button>
+    <button class="btn3d ghost" id="restart2">ЗАНОВО</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
